@@ -1,28 +1,50 @@
 *, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f4eee3;
+  --ink: #2e261d;
+  --ink-soft: #6a5d4c;
+  --line: #a8977c;
+}
 html, body { margin: 0; }
 body {
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
-  background: #fbfaf7;
-  color: #1b1b1b;
+  padding: 2.5rem 1.25rem 1rem;
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: 'Gentium Plus', Georgia, 'Times New Roman', serif;
   font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
   line-height: 1.5;
   text-align: center;
   -webkit-font-smoothing: antialiased;
 }
+/* fotka kostela přes celou stránku, silně vybledlá do béžové */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg) url(img/neratov-pozadi.jpg) 38% 40% / cover no-repeat;
+}
+/* jemné zesvětlení uprostřed kvůli čitelnosti textu */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(244,238,227,.78) 0%, rgba(244,238,227,.45) 55%, rgba(244,238,227,0) 100%);
+}
+
 .card {
   width: 100%;
   max-width: 34rem;
-  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3rem);
-  background: #fff;
-  border: 1px solid #e7e3da;
-  box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 12px 40px rgba(60,50,30,.06);
-  animation: fade 1.2s ease-out both;
+  padding: clamp(1rem, 4vw, 2.5rem) clamp(0.5rem, 4vw, 2rem);
+  margin: auto 0;
+  animation: fade 1.4s ease-out both;
 }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
@@ -39,8 +61,8 @@ body {
 }
 .pair { display: grid; width: max-content; }
 .pair .last { justify-self: end; }
-.first { font-size: clamp(3.6rem, 2.4rem + 7vw, 5.6rem); }
-.last  { font-size: clamp(1.6rem, 1.1rem + 2.6vw, 2.3rem); margin-top: -0.3em; }
+.first { font-size: clamp(3.6rem, 2.4rem + 7vw, 5.8rem); }
+.last  { font-size: clamp(1.6rem, 1.1rem + 2.6vw, 2.4rem); margin-top: -0.3em; }
 .and   { font-size: clamp(2.2rem, 1.6rem + 3.4vw, 3.1rem); margin: -0.1em 0 -0.25em 0.3em; }
 .pair-2 { margin-left: 0.55em; }
 .pair-2 .last { margin-right: -0.1em; }
@@ -50,8 +72,8 @@ body {
 .where { margin: 0 0 1.75rem; }
 
 .divider { display: block; width: min(16rem, 70%); height: auto; margin: 0 auto 1.75rem; }
-.divider path, .divider line { fill: none; stroke: #8a8172; stroke-width: 1; }
-.divider circle { fill: #8a8172; }
+.divider path, .divider line { fill: none; stroke: var(--line); stroke-width: 1; }
+.divider circle { fill: var(--line); }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 .links a {
@@ -59,10 +81,19 @@ body {
   text-decoration: none;
   font-size: .9em;
   padding: .5em 1.1em;
-  border: 1px solid #cfc8b9;
+  border: 1px solid var(--line);
   border-radius: 999px;
+  background: rgba(244,238,227,.6);
   transition: background .2s, border-color .2s;
 }
-.links a:hover, .links a:focus-visible { background: #f4f1ea; border-color: #8a8172; outline: none; }
+.links a:hover, .links a:focus-visible { background: rgba(255,252,246,.9); border-color: var(--ink-soft); outline: none; }
 
-.countdown { margin: 1.75rem 0 0; font-style: italic; color: #6b6458; font-size: .95em; }
+.countdown { margin: 1.75rem 0 0; font-style: italic; color: var(--ink-soft); font-size: .95em; }
+
+.credit {
+  margin-top: 1.5rem;
+  font-size: .68rem;
+  color: var(--ink-soft);
+  opacity: .8;
+}
+.credit a { color: inherit; }
