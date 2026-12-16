@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klárka Šimková a Miki Málek · 24. 7. 2027</title>
+<meta name="description" content="Klárka Šimková a Miki Málek si slíbí lásku, úctu a věrnost v sobotu 24. července 2027 v 11 hodin v kostele Nanebevzetí Panny Marie v Neratově.">
+<meta property="og:title" content="Klárka a Miki · 24. července 2027">
+<meta property="og:description" content="Si slíbí lásku, úctu a věrnost v kostele Nanebevzetí Panny Marie v Neratově.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://budememalkovi.cz/">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alex-brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1 class="names" aria-label="Klárka Šimková a Miki Málek">
+    <span class="pair pair-1" aria-hidden="true"><span class="first">Klárka</span><span class="last">Šimková</span></span>
+    <span class="and" aria-hidden="true">a</span>
+    <span class="pair pair-2" aria-hidden="true"><span class="first">Miki</span><span class="last">Málek</span></span>
+  </h1>
+
+  <p class="vow">si slíbí lásku, úctu a věrnost</p>
+
+  <p class="when">
+    v&nbsp;sobotu <time datetime="2027-07-24T11:00">24. července 2027</time><br>
+    v&nbsp;11 hodin
+  </p>
+  <p class="where">v&nbsp;kostele Nanebevzetí Panny Marie v&nbsp;Neratově</p>
+
+  <svg class="divider" viewBox="0 0 300 20" aria-hidden="true">
+    <path d="M10 10 C 18 4, 24 16, 32 10 S 44 4, 52 10" />
+    <line x1="60" y1="10" x2="240" y2="10" />
+    <circle cx="150" cy="10" r="2.2" />
+    <path d="M248 10 C 256 4, 262 16, 270 10 S 282 4, 290 10" />
+  </svg>
+
+  <nav class="links">
+    <a href="https://mapy.cz/zakladni?q=kostel%20Nanebevzet%C3%AD%20Panny%20Marie%20Neratov" target="_blank" rel="noopener">Ukázat na mapě</a>
+    <a href="svatba-klarka-miki.ics" download>Přidat do kalendáře</a>
+  </nav>
+
+  <p class="countdown" id="countdown" hidden></p>
+</main>
+<script>
+(function () {
+  var el = document.getElementById('countdown');
+  var target = new Date('2027-07-24T11:00:00+02:00');
+  var start = new Date(); start.setHours(0,0,0,0);
+  var t = new Date(target); t.setHours(0,0,0,0);
+  var days = Math.round((t - start) / 86400000);
+  if (days > 1) {
+    var w = (days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20)) ? 'dny' : 'dní';
+    el.textContent = 'Zbývá ' + days + ' ' + w;
+  } else if (days === 1) { el.textContent = 'Už zítra!'; }
+  else if (days === 0) { el.textContent = 'Dnes je ten den!'; }
+  else { return; }
+  el.hidden = false;
+})();
+</script>
+</body>
+</html>

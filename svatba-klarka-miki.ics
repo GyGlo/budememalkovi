@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//budememalkovi.cz//CS
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:svatba-klarka-miki-20270724@budememalkovi.cz
+DTSTAMP:20261216T180000Z
+DTSTART;TZID=Europe/Prague:20270724T110000
+DTEND;TZID=Europe/Prague:20270724T120000
+SUMMARY:Svatba Klárky a Mikiho
+LOCATION:Kostel Nanebevzetí Panny Marie\, Neratov
+DESCRIPTION:Klárka Šimková a Miki Málek si slíbí lásku\, úctu a věrnost. https://budememalkovi.cz
+URL:https://budememalkovi.cz
+END:VEVENT
+END:VCALENDAR
