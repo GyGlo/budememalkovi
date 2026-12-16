@@ -22,14 +22,19 @@ body {
   text-align: center;
   -webkit-font-smoothing: antialiased;
 }
-/* fotka kostela přes celou stránku, silně vybledlá do béžové */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: var(--bg) url(img/neratov-pozadi.jpg) 38% 40% / cover no-repeat;
+/* dvě fotky kostela přes celou stránku, silně vybledlé do béžové, plynule se střídají */
+.bg { position: fixed; inset: 0; z-index: -2; background: var(--bg); }
+.bg-photo { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bg-1 { background-image: url(img/neratov-pozadi.jpg); background-position: 38% 40%; }
+.bg-2 { background-image: url(img/neratov-strecha.jpg); background-position: center 35%; opacity: 0; animation: crossfade 24s ease-in-out infinite; }
+/* 24 s cyklus: ~9 s exteriér, 3 s prolnutí, ~9 s střecha, 3 s prolnutí zpět */
+@keyframes crossfade {
+  0%, 37.5%   { opacity: 0; }
+  50%, 87.5%  { opacity: 1; }
+  100%        { opacity: 0; }
 }
+@media (prefers-reduced-motion: reduce) { .bg-2 { animation: none; } }
+
 /* jemné zesvětlení uprostřed kvůli čitelnosti textu */
 body::after {
   content: "";
