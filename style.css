@@ -22,18 +22,24 @@ body {
   text-align: center;
   -webkit-font-smoothing: antialiased;
 }
-/* dvě fotky kostela přes celou stránku, silně vybledlé do béžové, plynule se střídají */
+/* tři fotky kostela přes celou stránku, silně vybledlé do béžové, plynule se střídají */
 .bg { position: fixed; inset: 0; z-index: -2; background: var(--bg); }
-.bg-photo { position: absolute; inset: 0; background: center / cover no-repeat; }
-.bg-1 { background-image: url(img/neratov-pozadi.jpg); background-position: 38% 40%; }
-.bg-2 { background-image: url(img/neratov-strecha.jpg); background-position: center 35%; opacity: 0; animation: crossfade 24s ease-in-out infinite; }
-/* 24 s cyklus: ~9 s exteriér, 3 s prolnutí, ~9 s střecha, 3 s prolnutí zpět */
+.bg-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; animation: crossfade 36s ease-in-out infinite; }
+.bg-1 { background-image: url(img/neratov-pozadi.jpg); background-position: 38% 40%; animation-delay: -3s; }
+.bg-2 { background-image: url(img/neratov-strecha.jpg); background-position: center 35%; animation-delay: 9s; }
+.bg-3 { background-image: url(img/neratov-pruceli.jpg); background-position: 42% 45%; animation-delay: 21s; }
+/* 36 s cyklus: každá fotka ~9 s naplno, 3 s prolnutí do další */
 @keyframes crossfade {
-  0%, 37.5%   { opacity: 0; }
-  50%, 87.5%  { opacity: 1; }
-  100%        { opacity: 0; }
+  0%      { opacity: 0; }
+  8.333%  { opacity: 1; }
+  33.333% { opacity: 1; }
+  41.667% { opacity: 0; }
+  100%    { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .bg-2 { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo { animation: none; }
+  .bg-1 { opacity: 1; }
+}
 
 /* jemné zesvětlení uprostřed kvůli čitelnosti textu */
 body::after {

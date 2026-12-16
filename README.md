@@ -13,4 +13,7 @@ Pozadí: `img/neratov-pozadi.jpg` – barevně upravená fotografie kostela v Ne
 licence CC BY-SA 4.0 (upravená verze je pod stejnou licencí).
 `img/neratov-strecha.jpg` – barevně upravená fotografie prosklené střechy zevnitř, autor Olgierd Rudak,
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kostel_Nanebevzet%C3%AD_Panny_Marie_Neratov_v_Orlick%C3%BDch_hor%C3%A1ch_Czech_Republic_(2026-09-19)_3.jpg),
-licence CC BY-SA 4.0. Obě fotky se v pozadí plynule střídají (cyklus 24 s, viz `style.css`).
+licence CC BY-SA 4.0. Fotky se v pozadí plynule střídají (cyklus 36 s, viz `style.css`).
+`img/neratov-pruceli.jpg` – barevně upravená fotografie průčelí kostela, autor Jik jik,
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kostel_Neratov_01.JPG), licence CC BY-SA 4.0
+(nejpoužívanější fotka kostela na Wikipedii, v ořezu „Kostel Neratov 01 crop.jpg“).
